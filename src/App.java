@@ -3,7 +3,20 @@ public class App {
         System.out.println("Inicio: " + Thread.currentThread().getName());
         //runEjemplo1();
         //runEjemplo2();
-        runEjemplo3();
+        // runEjemplo3();
+        runEjemplo4();
+    }
+
+    private static void runEjemplo4() throws InterruptedException {
+        System.out.println("Ejemplo 4: ");
+        Thread hilo = new HiloEstados("Hijo ejm");
+        System.out.println("Estados: " + hilo.getState());
+        hilo.start();
+        System.out.println("Estado :" + hilo.getState());
+        Thread.sleep(500);
+        System.out.println("Estado :" + hilo.getState());
+        hilo.join();
+        System.out.println("Estado :" + hilo.getState());
     }
 
     private static void runEjemplo3() {
