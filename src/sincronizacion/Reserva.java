@@ -1,0 +1,43 @@
+package sincronizacion;
+
+public class Reserva {
+
+    protected int disponibles;
+
+    public Reserva(int disponibles) {
+        this.disponibles = disponibles;
+    }
+
+    public boolean reservar() {
+        String nombre = Thread.currentThread().getName();
+        System.out.println(nombre + "-> solicita una reserva ");
+        // Comprobacion
+        if (disponibles > 0) {
+            System.out.println(nombre + "-> encuentra" + disponibles + " plazas");
+            // Tiempo de simulacion de espera
+            simularProceso();
+
+            disponibles--;
+            System.out.println(nombre + "->realizo la reserva ");
+            return true;
+
+        }
+        System.out.println(nombre + "->no encontro la plaza ");
+        return false;
+    }
+
+    public void simularProceso() {
+        try {
+            Thread.sleep(1000);
+        } catch (Exception e) {
+            Thread.currentThread().interrupt();
+        }
+    }
+
+    public int getDisponibles() {
+        return disponibles;
+    }
+
+    
+
+}
